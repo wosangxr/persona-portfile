@@ -30,13 +30,15 @@ export default function App() {
     return () => removeEventListener('keydown', press);
   }, [go]);
 
+  // แตะหรือคลิกแล้วไม่ต้องค้างที่ปุ่ม ไม่งั้นพอกดปุ่มเสียงบนมือถือ เบราว์เซอร์จะโชว์กรอบของคนใช้คีย์บอร์ด (กด Enter จะได้ detail เป็น 0)
+  const release = (e) => { if (e.detail) document.activeElement?.blur(); };
   const visit = (k) => (e) => { e.preventDefault(); go(k); };
   const view = (k, name = `still-${k}`) => (!walking || Math.abs(k - at) <= 1) && (
     <img className="view" src={`/walk/${name}.webp`} srcSet={name === `still-${k}` ? `${frameUrl(k * FRAMES)} 1280w, /walk/${name}.webp 2240w` : undefined} sizes="(max-width: 899px) 170vw, 100vw" alt="" width="2240" height="1260" loading={k && !walking ? 'lazy' : undefined} />
   );
 
   return (
-    <div ref={root} className="desk" data-walking={walking || undefined}>
+    <div ref={root} className="desk" data-walking={walking || undefined} onClick={release}>
       {walking && <div className="stage" aria-hidden="true"><canvas ref={canvas} width="1280" height="720" /></div>}
       <header>
         <a className="name" href="#start" onClick={visit(0)}><img src={profile.avatar} alt="" width="34" height="34" />{profile.name}</a>
