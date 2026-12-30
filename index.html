@@ -11,17 +11,10 @@
     <meta property="og:description" content="Web apps, a phone app and a baking game by a university student in Thailand." />
     <meta property="og:image" content="https://persona-portfile.vercel.app/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#e4dcf0" />
+    <meta name="theme-color" content="#0e0914" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="preload" as="image" href="/avatar.webp" />
-    <script>
-      // ตั้งไฟก่อนวาดหน้า ไม่ให้จอวาบ
-      (function () {
-        var saved = null;
-        try { saved = localStorage.getItem('light'); } catch (e) {}
-        document.documentElement.dataset.light = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'off' : 'on');
-      })();
-    </script>
+    <link rel="preload" as="image" href="/walk/000.webp" media="(min-width: 900px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/walk/still-0-tall.webp" media="(max-width: 899px)" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>
