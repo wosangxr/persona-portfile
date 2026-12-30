@@ -61,7 +61,7 @@ export const projects = [
     title: { en: 'Indoor positioning', th: 'Indoor positioning' },
     text: { en: 'Drag a person around a floor plan and see how phones find you where GPS can’t.', th: 'ลากคนในแผนผัง แล้วดูว่ามือถือหาตำแหน่งเราในอาคารที่ไม่มี GPS ได้อย่างไร' },
     made: ['HTML', 'CSS', 'JavaScript'],
-    shot: 'indoor', repo: 'Indoor-Positioning-', demo: 'https://indoor-positioning-red.vercel.app/', fabric: 'lilac',
+    shot: 'indoor', repo: 'Indoor-Positioning-', fabric: 'lilac',
   },
   {
     title: { en: 'Job board', th: 'Job board' },
