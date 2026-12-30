@@ -1,17 +1,31 @@
 <!doctype html>
-<html lang="th" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/avatar.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Personal Profile & Portfolio" />
-    <title>Wosan | Persona & Portfolio</title>
-    <!-- Bai Jamjuree Local Font -->
-    <link rel="preload" href="/fonts/BaiJamjuree-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="/fonts/BaiJamjuree-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>wosangxr: things I made when I wasn't asleep</title>
+    <meta name="description" content="Web apps, a phone app and a baking game by wosangxr, a university student in Thailand." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://persona-portfile.vercel.app/" />
+    <meta property="og:title" content="wosangxr" />
+    <meta property="og:description" content="Web apps, a phone app and a baking game by a university student in Thailand." />
+    <meta property="og:image" content="https://persona-portfile.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e4dcf0" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preload" as="image" href="/avatar.webp" />
+    <script>
+      // ตั้งไฟก่อนวาดหน้า ไม่ให้จอวาบ
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('light'); } catch (e) {}
+        document.documentElement.dataset.light = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'off' : 'on');
+      })();
+    </script>
   </head>
-  <body class="bg-[#121212] text-white selection:bg-orange-500 selection:text-white font-sans antialiased overflow-x-hidden">
+  <body>
     <div id="root"></div>
+    <noscript>This page needs JavaScript. My projects are at <a href="https://github.com/wosangxr">github.com/wosangxr</a>.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

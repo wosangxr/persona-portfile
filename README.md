@@ -1,50 +1,42 @@
-# Persona & Personal Profile Website
+# wosangxr portfolio
 
-เว็บแนะนำโปรไฟล์ส่วนตัว (Personal Profile & Portfolio) สไตล์ Dark Minimalist ถอดแบบและพัฒนาต่อยอดจาก reference (`riskymh.dev`)
-รองรับทั้งหน้าจอ Mobile, Tablet, และ Desktop อย่างสมบูรณ์แบบ
+เว็บรวมผลงานส่วนตัว หน้าเว็บเป็นเตียง และแต่ละผลงานคือผ้าหนึ่งผืนบนผ้านวม
+ดูได้ที่ https://persona-portfile.vercel.app
 
----
+![หน้าแรก](public/og.jpg)
 
-## 🚀 เริ่มต้นใช้งาน (Getting Started)
+- กดโคมไฟเพื่อสลับกลางวันกับกลางคืน ครั้งแรกใช้ตามที่เครื่องตั้งไว้
+- สลับไทยกับอังกฤษได้ ครั้งแรกใช้ตามภาษาของเบราว์เซอร์
 
-1. ติดตั้ง Dependencies:
-   ```bash
-   npm install
-   ```
+## เริ่มใช้
 
-2. รัน Local Development Server:
-   ```bash
-   npm run dev
-   ```
-   จากนั้นเปิดเบราว์เซอร์ไปที่ `http://localhost:5173`
+ต้องมี Node.js 22.12 ขึ้นไป
 
-3. Build สำหรับ Production:
-   ```bash
-   npm run build
-   ```
+```bash
+npm install
+npm run dev
+```
 
----
+เปิด http://localhost:5173
 
-## 🎨 วิธีปรับแต่งข้อมูลส่วนตัว (How to Customize)
+## แก้เนื้อหา
 
-คุณสามารถแก้ไขข้อมูลทั้งหมดได้จากไฟล์เดียวที่:
-📁 **`src/data/profileData.js`**
+ข้อความ ผลงาน และทักษะอยู่ในไฟล์เดียวคือ [src/data.js](src/data.js)
 
-- **ชื่อและ Bio**: แก้ไข `name`, `tagline`, `bio`, `status`
-- **ปุ่มด่วนด้านหน้า (Quick Actions)**: แก้ไขหรือเพิ่มใน `quickActions`
-- **เมนู Dropdown โซเชียลทั้งหมด (...)**: แก้ไขใน `socialLinks` (รองรับไอคอนจาก Lucide Icons)
-- **รายการโปรเจกต์ (Projects)**: แก้ไขหรือเพิ่มใน `projects` พร้อมแท็ก Tech stack, ลิงก์ GitHub, และ Demo
-- **ทักษะและความสามารถ (Skills)**: แก้ไขในหมวดหมู่ `skills`
+**เพิ่มผลงาน**
 
-### เปลี่ยนรูปภาพ Avatar
-- วางรูปของคุณในโฟลเดอร์ `public/` (เช่น `public/my-avatar.png` หรือใช้ SVG)
-- กำหนด path ใน `src/data/profileData.js` ตรง `avatar: "/my-avatar.png"`
+1. วางภาพหน้าจอขนาด 960x600 เป็นไฟล์ `.webp` ใน `public/shots`
+2. คัดลอกผลงานหนึ่งรายการใน `projects` แล้วแก้ข้อความ ชื่อ repo และชื่อภาพ
+3. รัน `npm test` เพื่อเช็กว่าไม่ลืมภาพหรือคำแปล
 
----
+บนจอกว้างหนึ่งแถวมีสามช่อง ผลงานที่ใส่ `wide: true` ใช้สองช่อง ตอนนี้ลงตัวพอดีสามแถว
 
-## ☁️ การ Deploy ขึ้น Vercel (Deployment)
+**เปลี่ยนรูปโปรไฟล์** แทนที่ `public/avatar.webp` ด้วยภาพสี่เหลี่ยมจัตุรัส
 
-1. อัปโหลดโค้ดโปรเจกต์นี้ขึ้น GitHub Repo ของคุณ (เช่น `https://github.com/wosangxr/persona-profile`)
-2. เข้าสู่ [Vercel](https://vercel.com) แล้วกด **Add New... > Project**
-3. เลือก Repository ที่เพิ่งอัปโหลด
-4. Vercel จะตรวจจับการตั้งค่า Vite ให้อัตโนมัติ กด **Deploy** ได้ทันที!
+**ภาพตอนแชร์ลิงก์** คือ `public/og.jpg` ขนาด 1200x630 ถ้าเปลี่ยนที่อยู่เว็บ ให้แก้ลิงก์ใน `index.html` ด้วย
+
+## เอาขึ้นเว็บ
+
+Vercel ที่ต่อกับ repo นี้จะอัปเดตเองเมื่อ push ไม่ต้องตั้งค่าเพิ่ม
+
+ใช้ React และ Vite
